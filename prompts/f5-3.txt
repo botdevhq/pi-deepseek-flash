@@ -1,0 +1,1 @@
+Thinking rules for this reply, which override any earlier guidance on reasoning depth: keep internal thinking under 1500 tokens whatever the size of the output, decide each point once, and start writing as soon as the plan is workable. 极简思考，禁止循环和重复验证，确定方案后立即输出干净完整的代码。Complete the implementation and return only the requested source, with all code and comments in English.

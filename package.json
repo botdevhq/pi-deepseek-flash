@@ -1,0 +1,35 @@
+{
+  "name": "pi-deepseek-flash",
+  "version": "1.0.0",
+  "description": "Suffix-only bilingual thinking steering for DeepSeek-V4.1-Flash in pi and T3 Code (cuts thinking tokens 66%, leaves system prompt unchanged)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./extensions/deepseek-steering.ts",
+  "files": [
+    "extensions",
+    "prompts",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test tests/deepseek-steering.test.mjs"
+  },
+  "keywords": [
+    "pi",
+    "pi-extension",
+    "deepseek",
+    "deepseek-flash",
+    "prompt-steering",
+    "mlx"
+  ],
+  "homepage": "https://bot.dev/local/deepseek-prompting",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/botdevhq/pi-deepseek-flash"
+  },
+  "pi": {
+    "extensions": [
+      "./extensions/deepseek-steering.ts"
+    ]
+  }
+}
