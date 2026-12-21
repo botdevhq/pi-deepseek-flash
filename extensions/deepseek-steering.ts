@@ -1,6 +1,6 @@
-// pi-deepseek-flash: Suffix-only bilingual steering extension for DeepSeek-V4.1-Flash
+// pi-deepseek-flash: Suffix-only thinking steering extension for DeepSeek-V4.1-Flash
 // Works in standalone pi CLI and T3 Code (when using the pi provider).
-// Leaves your system prompt untouched in default `agent` and `strict` modes.
+// Leaves your system prompt untouched in `agent`, `strict`, and `english` modes.
 // Commands: /ds-mode agent (default) | strict | english | 3d | off
 
 import { readFileSync } from "node:fs";
@@ -11,14 +11,14 @@ export type SteeringMode = "agent" | "strict" | "english" | "3d" | "off";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-// Canonical byte-for-byte benchmarked F5_3 suffix (625-run cloud study winner)
-export const STRICT_F5_3_SUFFIX = readFileSync(
-  join(__dirname, "..", "prompts", "f5-3.txt"),
+// Canonical byte-for-byte tested bilingual one-shot source-only suffix.
+export const STRICT_BILINGUAL_SUFFIX = readFileSync(
+  join(__dirname, "..", "prompts", "bilingual-strict.txt"),
   "utf-8",
 ).trim();
 
-// Interactive-safe default for pi / T3 Code agent sessions:
-// Keeps the exact tested bilingual thinking core without forcing "return only the requested source",
+// Interactive-safe default for pi and T3 Code agent sessions:
+// Keeps the tested bilingual thinking core without forcing "return only the requested source",
 // so normal chat, explanations, and tool calls work cleanly.
 export const AGENT_SAFE_SUFFIX =
   "Thinking rules for this reply, which override any earlier guidance on reasoning depth: " +
@@ -27,6 +27,13 @@ export const AGENT_SAFE_SUFFIX =
   "极简思考，禁止循环和重复验证，确定方案后立即执行或输出干净完整的结果。" +
   "Keep all responses, code, and comments in English.";
 
+// Suffix-only pure-English alternative ("Reserve the answer", zero system-prompt changes, zero Chinese characters).
+export const ENGLISH_RESERVE_SUFFIX =
+  "Protect the answer budget. Treat the first viable approach meeting the requirements as a deadline " +
+  "to start writing or acting. In private, resolve only the single riskiest invariant and test one counterexample. " +
+  "If you catch yourself restating a decision, stop thinking immediately. Reserve most of the remaining " +
+  "completion for the full implementation. Prefer a complete compact solution over further optimization.";
+
 export const PROFILES: Record<Exclude<SteeringMode, "off">, { system: string | null; suffix: string }> = {
   agent: {
     system: null,
@@ -34,17 +41,11 @@ export const PROFILES: Record<Exclude<SteeringMode, "off">, { system: string | n
   },
   strict: {
     system: null,
-    suffix: STRICT_F5_3_SUFFIX,
+    suffix: STRICT_BILINGUAL_SUFFIX,
   },
   english: {
-    system:
-      "Minimize thinking tokens. Reason only as much as necessary. " +
-      "Do not loop, re-evaluate correct ideas, or generate long theoretical discussions. " +
-      "Prefer action and verification over endless deliberation. " +
-      "Be concise in both thinking and final response. Keep internal thinking under 1500 tokens.",
-    suffix:
-      "Keep reasoning brief. Avoid revisiting settled decisions or repeating analysis. " +
-      "Complete the implementation and return only the requested source.",
+    system: null,
+    suffix: ENGLISH_RESERVE_SUFFIX,
   },
   "3d": {
     system:
@@ -70,6 +71,8 @@ export function isSupportedDeepSeekModel(ctx: any): boolean {
   const hay = `${id} ${name}`;
   return (
     hay.includes("deepseek-flash") ||
+    hay.includes("deepseek-v4-flash") ||
+    hay.includes("deepseek_v4_flash") ||
     hay.includes("deepseek-v4.1-flash") ||
     hay.includes("deepseek_v4.1_flash") ||
     hay.includes("ds1214")
@@ -135,7 +138,7 @@ export default function deepseekSteeringExtension(pi: any): void {
     },
   });
 
-  // 1. Optional system prompt append (skipped in default `agent` and `strict` modes so system prompt stays unchanged).
+  // 1. Optional system prompt append (skipped in `agent`, `strict`, and `english` modes so system prompt stays unchanged).
   pi.on("before_agent_start", (event: any, ctx: any) => {
     if (mode === "off" || !isSupportedDeepSeekModel(ctx)) return;
     const profile = PROFILES[mode];

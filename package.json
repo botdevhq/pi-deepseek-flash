@@ -1,7 +1,7 @@
 {
   "name": "pi-deepseek-flash",
-  "version": "1.0.0",
-  "description": "Suffix-only bilingual thinking steering for DeepSeek-V4.1-Flash in pi and T3 Code (cuts thinking tokens 66%, leaves system prompt unchanged)",
+  "version": "1.1.0",
+  "description": "Suffix-only thinking steering for DeepSeek-V4.1-Flash in pi and T3 Code (leaves system prompt unchanged in agent, strict, and english modes)",
   "license": "MIT",
   "type": "module",
   "main": "./extensions/deepseek-steering.ts",
