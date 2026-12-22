@@ -12,7 +12,7 @@ Reload `pi` after installing. No `pi` fork required.
 
 ## The Simple Rule (305 Real Coding Problems)
 
-Default DeepSeek-V4.1-Flash on `high` thinking gives the best quality, so leave it default if you don't want to think about it. Only install this optional shortcut if DeepSeek feels too slow or expensive and you'd rather have nearly 2x speed at half the cost (with no accuracy drop on one-shot tasks). Full results live at [bot.dev/local/deepseek-prompting](https://bot.dev/local/deepseek-prompting).
+Default DeepSeek-V4.1-Flash on `high` thinking gives the best quality, so leave it default if you don't want to think about it. Use this optional shortcut when DeepSeek feels too slow or expensive, or for scoped subagent tasks where a frontier model hands DeepSeek one focused job and reviews the result (nearly 2x faster at half the cost, with no drop on one-shot tasks). Full results live at [bot.dev/local/deepseek-prompting](https://bot.dev/local/deepseek-prompting).
 
 - **Default DeepSeek (no prompt, `high` thinking):** Best accuracy with nothing to toggle (`83%` fixed across 157 real GitHub bugs, `74%` on the 23 hardest bugs vs `59%` steered).
 - **Optional shortcut (`agent` mode):** Nearly 2x faster (`1.9x`) and almost half the cost (`-48%`), fixing about 6 fewer bugs out of 100 on 50-step GitHub issues (`77%` vs `83%` default; tied at 25 steps: `73%` vs `71%`). Lowering DeepSeek's built-in thinking to `medium` with no prompt does the same thing (`79%`, `1.4x` faster, `29%` cheaper).
