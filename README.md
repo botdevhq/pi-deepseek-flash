@@ -10,14 +10,14 @@ pi install git:github.com/botdevhq/pi-deepseek-flash@v1.1.0
 
 Reload `pi` after installing. No `pi` fork required.
 
-## What Our Benchmarks Actually Showed (305 Real Coding Problems, 2,662 Runs)
+## The Simple Rule (305 Real Coding Problems)
 
-We tested this plugin on 148 LiveCodeBench Hard problems (single-turn `strict` mode) and 157 gold-verified non-trivial SWE-bench Verified GitHub issues (multi-turn `agent` mode across 3 seeds, plus a head-to-head against DeepSeek's native `reasoning_effort: "medium"`). Full results live at [bot.dev/local/deepseek-prompting](https://bot.dev/local/deepseek-prompting).
+Default DeepSeek-V4.1-Flash on `high` thinking gives the best quality, so leave it default if you don't want to think about it. Only install this optional shortcut if DeepSeek feels too slow or expensive and you'd rather have nearly 2x speed at half the cost (with no accuracy drop on one-shot tasks). Full results live at [bot.dev/local/deepseek-prompting](https://bot.dev/local/deepseek-prompting).
 
-- **One-shot hard coding (`strict` mode):** Bilingual held up with zero measured drop and edged out stock within noise (`87.2%` vs `83.8%`, `+3.4 pp`, `p = 0.18`, `0` wrong-answer losses, `1.32x` faster at a 24K cap; `93.2%` vs `91.2%`, `+2.0 pp`, `p = 0.45`, `1.18x` faster at a 65K cap) while cutting thinking tokens 24% to 27%.
-- **Multi-turn repo debugging (`agent` mode):** Under a tight 25-turn cap, `agent` mode tied stock (`72.6%` vs `71.3%`) while running `1.63x` faster (`-45%` cost). With generous turns (50-turn cap, 314 paired runs across 2 seeds), cutting thinking sits on roughly the same tradeoff line whether you use this prompt (`76.8%` vs stock `82.5%`, `-5.7 pp`, `p = 0.0021`, `1.87x` faster, `-48%` cost) or DeepSeek's native `reasoning_effort: "medium"` with zero prompt changes (`79.0%` vs `82.5%`, `-3.5 pp`, `p = 0.043`, `1.43x` faster, `-29%` cost).
-- **Practical rule:** Leave `agent` mode on for fast everyday sessions and tight turn budgets. Use `/ds-mode off` at `high` effort when digging into hard multi-hour bugs where every percentage point matters.
-- **Zero Chinese leakage:** Across all 2,662 real-world coding runs (plus our earlier Cloud and local studies), zero prompt-induced Chinese characters appeared in generated code or patches.
+- **Default DeepSeek (no prompt, `high` thinking):** Best accuracy with nothing to toggle (`83%` fixed across 157 real GitHub bugs, `74%` on the 23 hardest bugs vs `59%` steered).
+- **Optional shortcut (`agent` mode):** Nearly 2x faster (`1.9x`) and almost half the cost (`-48%`), fixing about 6 fewer bugs out of 100 on 50-step GitHub issues (`77%` vs `83%` default; tied at 25 steps: `73%` vs `71%`). Lowering DeepSeek's built-in thinking to `medium` with no prompt does the same thing (`79%`, `1.4x` faster, `29%` cheaper).
+- **Single-prompt coding (`strict` mode):** Faster (`1.3x`, `27%` less thinking) with no measured accuracy drop (`87%` vs `84%` on 148 hard coding challenges; `93%` vs `91%` at a 65K token cap).
+- **Zero Chinese leakage:** Across all 2,662 real-world coding runs and earlier tests, zero prompt-induced Chinese characters leaked into generated code or patches.
 
 ## Not Using `pi`? Let Your Coding Agent Test and Port It
 
